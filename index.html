@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jen Zaharieva: coaching business support</title><meta name="robots" content="noindex">
+<style>
+:root{--p:#6d3fa8;--o:#e8743b;--t:#12857f;--ink:#2b2330;--mut:#75697c}
+body{margin:0;background:#fff8f1;color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,sans-serif}
+.bar{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px #0001;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
+button{font:inherit;border:1px solid #e6d8ea;background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}
+button.on{background:var(--p);color:#fff;border-color:var(--p)}
+input{font:inherit;border:1px solid #e6d8ea;border-radius:10px;padding:7px 10px;width:130px}
+html{color-scheme:light}.g3.tabs{grid-template-columns:repeat(3,1fr)}main{max-width:760px;margin:auto;padding:22px 16px 60px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px #0000000d}
+h1{font-size:30px;line-height:1.2;margin:8px 0}h2{font-size:19px;margin:22px 0 10px}
+.eye{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--o);font-weight:600}
+button{color:var(--ink)}.g3 .card{margin:0}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.big{font-size:28px;font-weight:700;color:var(--p)}.mut{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:120px 1fr 30px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.row i{height:10px;border-radius:9px;background:var(--p);display:block}
+.cta{background:var(--p);color:#fff;text-align:center;border-radius:16px;padding:16px;font-weight:600}
+.tag{background:#fff1d6;border-radius:99px;padding:2px 10px;font-size:12px}
+.vid{height:230px;border-radius:14px;background:linear-gradient(135deg,#ffd9c2,#e5d3f7);display:flex;align-items:center;justify-content:center;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}td{border-top:1px solid #f0e8f2;padding:8px 4px}
+section{display:none}section.on{display:block}
+.g3.tabs{grid-template-columns:repeat(3,1fr)}a.cta{display:block;text-decoration:none;background:#128c4a;cursor:pointer}</style></head><body>
+<main>
+
+<section id="a" class="on">
+<div class="eye"><span class="made">Made for <span class="who"></span> by </span>Jen Zaharieva</div>
+<h1><span class="who nm"></span>this is how your week could look with the back end handled.</h1>
+<p class="mut">A sample I built with AI. The numbers are made up.</p>
+<div class="g3 tabs"><button class="on" data-t="today">Today</button><button data-t="leads">Enquiries</button><button data-t="clients">Clients</button></div>
+<div class="card" id="panel" style="margin-top:10px"></div>
+<h2>What I can take off your plate</h2>
+<div class="g3"><div class="card">📥 <b>Inbox and follow ups</b><div class="mut">Nobody who messages you gets lost.</div></div><div class="card">🤝 <b>Client care</b><div class="mut">Bookings, reminders and check ins.</div></div><div class="card">⚙️ <b>AI and automations</b><div class="mut">Repeat tasks that run themselves.</div></div><div class="card">📞 <b>Sales support</b><div class="mut">Follow up on enquiries. I am newer to sales calls.</div></div><div class="card">🗂 <b>Admin</b><div class="mut">Invoices, trackers and the loose ends.</div></div></div>
+<div class="card"><b>Need something else?</b> I am flexible and open to other roles in your business too. If you are hiring or have a gap right now, tell me.</div>
+<h2>Who is behind it</h2>
+<div class="card">I am a trained relationship coach in Cape Town. I have run my own business for five years, including a team in two cities, and I build AI systems that take admin off people. I am building my own coaching practice too, and I would love to work part-time alongside a coach.</div>
+<a class="cta" id="wa" target="_blank" rel="noopener" href="https://wa.me/27657199045">💬 Want this set up for you?<br>Book a 15 minute chat on WhatsApp</a>
+</section>
+
+
+</main>
+<script>
+const P={
+today:'<b>Good morning, NAME</b> <span class="tag">sample</span><div class="g3"><div><div class="big">3</div><div class="mut">replies waiting</div></div><div><div class="big">2</div><div class="mut">calls today</div></div><div><div class="big">1</div><div class="mut">payment to chase</div></div></div><table><tr><td>Reply to Anna about 1:1 price</td><td>draft ready</td></tr><tr><td>Prep notes for 2pm call</td><td>done</td></tr><tr><td>Follow up with Priya</td><td>draft ready</td></tr></table>',
+leads:'<b>Enquiries this month</b> <span class="tag">sample</span><div class="row">New<i style="width:100%"></i>24</div><div class="row">Talking<i style="width:66%"></i>16</div><div class="row">Calls booked<i style="width:33%"></i>8</div><div class="row">Clients<i style="width:21%"></i>5</div>',
+clients:'<b>Your clients</b> <span class="tag">sample</span><table><tr><td>Anna</td><td>session Tue, notes ready</td></tr><tr><td>Sam</td><td>invoice sent</td></tr><tr><td>Priya</td><td>follow up due Friday</td></tr></table>'};
+let tab='today';
+const name=(new URLSearchParams(location.search).get('for')||'').replace(/[^\p{L}\p{N} .'-]/gu,'').trim().slice(0,30);
+document.querySelectorAll('.who').forEach(e=>e.textContent=e.classList.contains('nm')?(name?name+', ':''):name);
+if(!name){document.querySelector('.made').remove();const h=document.querySelector('h1');h.textContent='This is how your week could look with the back end handled.'}
+function draw(){document.getElementById('panel').innerHTML=P[tab].replace(', NAME',name?', '+name:'')}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+draw();
+document.getElementById('wa').href='https://wa.me/27657199045?text='+encodeURIComponent('Hi Jen, '+(name?'it is '+name+'. ':'')+'I saw the page you made and I would love a 15 minute chat.');
+</script></body></html>
